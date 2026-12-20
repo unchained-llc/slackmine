@@ -813,25 +813,33 @@ module Slackmine
         append_text.call(source[cursor...match.begin(0)])
         body = text(match[:body])
         # Slack has no language-tag syntax; normalize Markdown fences to mrkdwn.
-        wrapped = "```\n#{body}\n```"
+        wrapped = fenced_code(body)
         if content.length + wrapped.length > limit && !content.empty?
           contents << content
           content = ''
         end
+        if wrapped.length <= limit
+          content += wrapped
+          cursor = match.end(0)
+          next
+        end
         until body.empty?
           part, body = split_section_text(body, limit - content.length - 8)
-          content += "```\n#{part}\n```"
+          content += fenced_code(part)
           unless body.empty?
             contents << content
             content = ''
           end
         end
-        content += "```\n\n```" if match[:body].empty?
         cursor = match.end(0)
       end
       append_text.call(source[cursor..-1])
       contents << content unless content.empty?
       contents.map { |item| section_text(item) }
+    end
+
+    def fenced_code(body)
+      "```\n#{body.delete_suffix("\n")}\n```"
     end
 
     def split_section_text(value, limit)
