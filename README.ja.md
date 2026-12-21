@@ -6,8 +6,6 @@
 
 バージョン **2.1.3** 。
 
-通知機能からSlackとRedmineの統合へ機能が広がったため、**Redmine Event Notifications for Slack**（`redmine_slack_notification`）から **Slackmine** に改名しました。内部名・プラグインID・設定ファイル名・エンドポイントも `slackmine` に統一し、旧名の互換対応は設けていません。
-
 Redmine 7 の Issue、Wiki、News、文書、ファイル、フォーラム、作業時間、Version、Project のイベントを Slack に通知するプラグインです。Issue の期日が近づいたとき、担当者に Slack DM で毎日リマインダーを送ることもできます。通知には Redmine の対象ページへのリンクと、色付きの Block Kit attachment を使います。配信は ActiveJob を経由し、通常は Sidekiq の `slackmine` キューで処理します。
 
 このプラグインは通知、Work Object操作、任意のスラッシュコマンドを提供します。プロジェクト設定タブやRedmineのカスタムフィールドは追加しません。
