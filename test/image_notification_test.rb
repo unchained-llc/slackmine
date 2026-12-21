@@ -1869,6 +1869,30 @@ class ImageNotificationTest < Minitest::Test
     assert_equal 1, blocks.count { |block| block['type'] == 'image' }
   end
 
+  def test_comment_links_to_wiki_page_revision_and_heading
+    project = OpenStruct.new(identifier: 'nttad', name: 'NTT')
+    issue = OpenStruct.new(id: 6990, project: project, subject: 'Title', tracker: OpenStruct.new(name: 'Task'))
+    path = '/projects/nttad/wiki/Groupntt'
+    base = "https://redmine.example.com#{path}"
+    notes = "Wiki: [[nttad:Groupntt]] のバージョン [58](#{path}/58/diff?version_from=57)\n" \
+            '[[Groupntt#Windows-Server-ユーザー一覧]]'
+    Slackmine.stub(:config, { 'slack' => {} }) do
+      message = Slackmine::Formatter.journal_payload(issue, actor: OpenStruct.new(name: 'Editor'), notes: notes)
+      body = message.dig('attachments', 0, 'blocks').map { |block| block.dig('text', 'text') }.join
+      assert_includes body, "<#{base}|nttad:Groupntt>"
+      assert_includes body, "<#{base}/58/diff?version_from=57|58>"
+      assert_includes URI::DEFAULT_PARSER.unescape(body), "<#{base}#Windows-Server-ユーザー一覧|Groupntt#Windows-Server-ユーザー一覧>"
+    end
+  end
+
+  def test_wiki_caption_and_code_in_markdown_and_mrkdwn
+    source = '[[other:My Page#概要|詳細]] `[[other:Wiki]]` [外部](https://example.org/)'
+    destination = 'https://redmine.example.com/projects/other/wiki/My_Page#%E6%A6%82%E8%A6%81'
+    assert_equal "<#{destination}|詳細> `[[other:Wiki]]` <https://example.org/|外部>", Slackmine::Formatter.mrkdwn(source)
+    block = Slackmine::Formatter.mrkdwn_sections(nil, "1. #{source}\n2. [差分](/diff)").first
+    assert_equal "1. [詳細](#{destination}) `[[other:Wiki]]` [外部](https://example.org/)\n2. [差分](https://redmine.example.com/diff)", block['text']
+  end
+
   def test_edited_comment_only_repeats_unchanged_image_in_full_text_mode
     name = 'screenshot.png'
     attachment = OpenStruct.new(id: 42, filename: name)

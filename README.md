@@ -4,7 +4,7 @@
 
 ![Slackmine — Slack and Redmine integration](docs/assets/slackmine-icon.png)
 
-Version **2.1.2**.
+Version **2.1.3**.
 
 The plugin was renamed from **Redmine Event Notifications for Slack** (`redmine_slack_notification`) to **Slackmine** as it grew from notifications into a broader Slack–Redmine integration. Internal names, plugin ID, configuration filename and endpoints now use `slackmine`; the former names are no longer supported.
 
@@ -355,6 +355,8 @@ Document/file/forum edit or deletion emails; these operations add only Slack
 notifications. Due-reminder email remains outside mail suppression.
 
 ## Notification content
+
+Slackmine uses the protocol and host configured in Redmine to turn Wiki references such as `[[project:Page]]` and `[[Page#Section]]` into clickable links. It also converts root-relative Markdown links such as `[58](/projects/demo/wiki/Page/58/diff?version_from=57)` to absolute URLs while keeping the label `58`.
 
 ![Notification content](docs/images/features/notification-formatting.webp)
 
@@ -1424,6 +1426,7 @@ version numbers are editorial labels, not a record of published releases or Git 
 
 | Version | Highlights |
 | --- | --- |
+| **2.1.3** | Link directly to Redmine Wiki pages, headings, and revision diffs in Slack notifications. Remove an extra blank line at the end of code blocks. |
 | **2.1.2** | Display inline images with spaces in their filenames in Slack notifications and skip malformed links when generating Slack link cards. |
 | **2.1.1** | Display Markdown table rows as vertical lists in the Slack Work Object detail pane. |
 | **2.1.0** | Add the optional `extend_while_latest` setting to keep editing an Issue notification after the coalescing window while it remains the latest channel post. |

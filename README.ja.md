@@ -4,7 +4,7 @@
 
 ![Slackmine — SlackとRedmineの連携](docs/assets/slackmine-icon.png)
 
-バージョン **2.1.2** 。
+バージョン **2.1.3** 。
 
 通知機能からSlackとRedmineの統合へ機能が広がったため、**Redmine Event Notifications for Slack**（`redmine_slack_notification`）から **Slackmine** に改名しました。内部名・プラグインID・設定ファイル名・エンドポイントも `slackmine` に統一し、旧名の互換対応は設けていません。
 
@@ -321,6 +321,8 @@ Wiki ページ、News、作業時間、Version の削除通知は、後から追
 期日リマインダーのメールは抑制対象外です。
 
 ## 通知内容
+
+Slackmine は Redmine に設定されたプロトコルとホスト名を使い、`[[project:Page]]` や `[[Page#見出し]]` を Slack から開けるリンクに変換します。`[58](/projects/demo/wiki/Page/58/diff?version_from=57)` のようにパスが `/` で始まる Markdown リンクも、表示名の `58` を保ったまま絶対 URL に変換します。
 
 ![通知内容](docs/images/features/notification-formatting.webp)
 
@@ -1388,6 +1390,7 @@ ruby -Itest test/thread_comment_feedback_cleanup_test.rb
 
 | バージョン | 主な変更 |
 | --- | --- |
+| **2.1.3** | Slack 通知から Redmine の Wiki ページ、見出し、版ごとの差分を直接開けるようにしました。コードブロック末尾の余分な空行も削除しました。 |
 | **2.1.2** | 空白を含むファイル名の画像が Slack 通知に表示されない問題と、不正な形式のリンクで Slack リンクカードの生成時にエラーが発生する問題を修正しました。 |
 | **2.1.1** | Slack のチケット詳細パネルで、説明に含まれる Markdown の表を行ごとに縦並びで表示します。 |
 | **2.1.0** | 集約時間を過ぎても、同じチケットの通知がチャンネルの最新投稿なら追記する設定 `extend_while_latest` を追加しました。 |
